@@ -1,0 +1,93 @@
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:
+radial-gradient(circle at top,#1fd6ff33,transparent 35%),
+linear-gradient(180deg,#001827 0%,#003a63 45%,#00111d 100%);
+color:#fff;
+}
+body::before{
+content:"";
+position:fixed;inset:0;
+background:repeating-linear-gradient(100deg,rgba(255,255,255,.03) 0 2px,transparent 2px 140px);
+transform:skewX(-8deg);
+pointer-events:none;
+}
+.container{
+position:relative;z-index:2;
+width:min(960px,95%);
+padding:32px;
+border-radius:28px;
+background:rgba(2,27,53,.52);
+backdrop-filter:blur(18px);
+border:1px solid rgba(125,220,255,.25);
+box-shadow:0 0 35px rgba(0,180,255,.18);
+}
+.title{text-align:center;font:700 2.8rem 'Cinzel',serif;letter-spacing:1px}
+.subtitle{text-align:center;color:#b8eeff;margin:.6rem 0 1.6rem}
+.tabs,.mode-buttons,.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.tab,.mode-buttons button,.controls button{
+border:none;border-radius:999px;padding:12px 22px;cursor:pointer;
+background:linear-gradient(135deg,#0a79b5,#31d7ff);
+color:#fff;transition:.25s}
+.tab:hover,.mode-buttons button:hover,.controls button:hover{
+transform:translateY(-2px);box-shadow:0 0 16px rgba(84,231,255,.45)}
+.tab.active{outline:2px solid rgba(255,255,255,.6)}
+#status{text-align:center;margin:18px 0;color:#dffcff}
+.board{display:grid;grid-template-columns:repeat(3,112px);gap:16px;justify-content:center}
+.cell{
+width:112px;height:112px;border:none;border-radius:22px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(8px);
+font-size:3rem;color:#9ff;cursor:pointer;
+transition:.2s}
+.cell:hover{transform:scale(1.04);background:rgba(255,255,255,.13)}
+.mini-score,.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.mini-card,.score-card,.history{
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.08);
+padding:18px;border-radius:18px;text-align:center}
+.icon{
+width:68px;height:68px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+margin:auto;background:linear-gradient(135deg,#0c6db3,#27d7ff)}
+.bubbles,.ocean-creatures{position:fixed;inset:0;pointer-events:none}
+.bubbles span{
+position:absolute;bottom:-60px;width:16px;height:16px;border-radius:50%;
+background:rgba(255,255,255,.18);
+animation:rise linear infinite 12s}
+.bubbles span:nth-child(odd){animation-duration:10s}
+.bubbles span:nth-child(1){left:5%}.bubbles span:nth-child(2){left:15%}
+.bubbles span:nth-child(3){left:28%}.bubbles span:nth-child(4){left:42%}
+.bubbles span:nth-child(5){left:56%}.bubbles span:nth-child(6){left:70%}
+.bubbles span:nth-child(7){left:82%}.bubbles span:nth-child(8){left:92%}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-120vh)}}
+.fish,.turtle,.jelly,.coral,.shell,.starfish{
+position:absolute;opacity:.32;font-size:2.2rem;
+animation:floaty 6s ease-in-out infinite}
+.fish1{top:18%;left:4%}
+.fish2{top:38%;right:5%}
+.fish3{bottom:20%;left:12%}
+.turtle{top:8%;right:14%;font-size:3.2rem}
+.jelly1{bottom:18%;left:7%}
+.jelly2{bottom:32%;right:8%}
+.coral1{bottom:0;left:2%;font-size:3rem}
+.coral2{bottom:0;right:2%;font-size:3rem}
+.shell1{bottom:2%;left:30%}
+.shell2{bottom:2%;right:30%}
+.starfish{bottom:6%;left:50%}
+@keyframes floaty{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+@media(max-width:700px){
+.title{font-size:2rem}
+.board{grid-template-columns:repeat(3,88px)}
+.cell{width:88px;height:88px;font-size:2.2rem}
+}

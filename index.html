@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Tic Tac Toe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Animated bubbles -->
+    <div class="bubbles">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Decorative ocean creatures -->
+    <div class="ocean-creatures">
+
+        <div class="fish fish1">🐠</div>
+        <div class="fish fish2">🐟</div>
+        <div class="fish fish3">🐡</div>
+
+        <div class="turtle">🐢</div>
+
+        <div class="jelly jelly1">🪼</div>
+        <div class="jelly jelly2">🪼</div>
+
+        <div class="coral coral1">🪸</div>
+        <div class="coral coral2">🪸</div>
+
+        <div class="shell shell1">🐚</div>
+        <div class="shell shell2">🐚</div>
+
+        <div class="starfish">⭐</div>
+
+    </div>
+
+    <main class="container">
+
+        <h1 class="title">
+            🌊 Ocean Tic Tac Toe 🌊
+        </h1>
+
+        <p class="subtitle">
+            Dive • Play • Explore
+        </p>
+
+        <!-- Tabs -->
+
+        <div class="tabs">
+
+            <button id="gameTab" class="tab active">
+                <i class="fa-solid fa-gamepad"></i>
+                Game
+            </button>
+
+            <button id="scoreTab" class="tab">
+                <i class="fa-solid fa-trophy"></i>
+                Scores
+            </button>
+
+        </div>
+
+        <!-- GAME SECTION -->
+
+        <section id="gameSection">
+
+            <div class="mode-buttons">
+
+                <button id="pvpBtn">
+                    <i class="fa-solid fa-users"></i>
+                    Player vs Player
+                </button>
+
+                <button id="aiBtn">
+                    <i class="fa-solid fa-robot"></i>
+                    Player vs Computer
+                </button>
+
+            </div>
+
+            <h2 id="status">
+                Player X's Turn
+            </h2>
+
+            <div class="board">
+
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+
+            </div>
+
+            <div class="controls">
+
+                <button id="newGame">
+                    <i class="fa-solid fa-rotate"></i>
+                    New Game
+                </button>
+
+                <button id="resetGame">
+                    <i class="fa-solid fa-eraser"></i>
+                    Reset Board
+                </button>
+
+                <button id="clearScores">
+                    <i class="fa-solid fa-trash"></i>
+                    Clear Scores
+                </button>
+
+            </div>
+
+            <!-- Mini scoreboard -->
+
+            <div class="mini-score">
+
+                <div class="mini-card">
+                    <h4>Player X</h4>
+                    <span id="miniX">0</span>
+                </div>
+
+                <div class="mini-card">
+                    <h4>Draws</h4>
+                    <span id="miniDraw">0</span>
+                </div>
+
+                <div class="mini-card">
+                    <h4>Player O</h4>
+                    <span id="miniO">0</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SCORE SECTION -->
+
+        <section id="scoreSection" style="display:none;">
+
+            <div class="score-grid">
+
+                <div class="score-card">
+
+                    <div class="icon x">X</div>
+
+                    <h3>Player X</h3>
+
+                    <p id="scoreX">0</p>
+
+                </div>
+
+                <div class="score-card">
+
+                    <div class="icon draw">=</div>
+
+                    <h3>Draws</h3>
+
+                    <p id="drawScore">0</p>
+
+                </div>
+
+                <div class="score-card">
+
+                    <div class="icon o">O</div>
+
+                    <h3>Player O</h3>
+
+                    <p id="scoreO">0</p>
+
+                </div>
+
+            </div>
+
+            <div class="history">
+
+                <h2>
+                    🏆 Recent Winner
+                </h2>
+
+                <p id="winnerHistory">
+                    No games played yet.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
